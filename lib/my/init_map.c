@@ -34,7 +34,7 @@ static char **buffer_to_array(char *buffer, char **world, int i, int *info)
 
 char **get_buffer(int fd, int size, char **world)
 {
-    char *buffer = malloc(size + 1);
+    char *buffer = malloc(sizeof(char) * (size + 1));
     int nb_lines = 1;
     int info[2] = {0, 0};
 
