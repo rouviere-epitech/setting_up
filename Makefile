@@ -11,11 +11,12 @@ SRC	=	lib/my/my_put_nbr.c \
 		lib/my/my_revstr.c \
 		lib/my/my_strlen.c \
 		lib/my/my_int_to_str.c \
-		lib/my/init_map.c
+		lib/my/init_map.c \
+		lib/my/fill_square.c
 
 OBJ		= 	$(SRC:.c=.o)
 
-CC 		=	gcc -g3
+CC 		=	epiclang -g3 -Wextra 
 
 NAME	=	libmy.a
 

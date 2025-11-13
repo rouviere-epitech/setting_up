@@ -13,42 +13,73 @@
 #include "my.h"
 #include <unistd.h>
 
-char **get_buffer(int fd, int size, char **world)
+static char **buffer_to_array(char *buffer, char **world, int i, int *info)
+{
+    int line_length = 0;
+
+    if (buffer[i] == '\n' || buffer[i] == '\0') {
+        line_length = i - info[1];
+        world[info[0]] = malloc(sizeof(char) * (line_length + 1));
+        if (!world[info[0]])
+            return NULL;
+        for (int j = 0; j < line_length; j++) {
+            world[info[0]][j] = buffer[info[1] + j];
+        }
+        world[info[0]][line_length] = '\0';
+        info[0] += 1;
+        info[1] = i + 1;
+    }
+    return world;
+}
+
+static char **get_buffer(int fd, int size, char **world)
 {
     char *buffer = malloc(sizeof(char) * (size + 1));
     int nb_lines = 1;
-    int length = 0;
-    char *temp = NULL;
-    int pos = 0;
-    int total = 0;
+    int info[2] = {0, 0};
 
     read(fd, buffer, size);
     buffer[size] = '\0';
-    for (int i = 0; buffer[i]; i++)
+    for (int i = 0; buffer[i]; i++) {
         if (buffer[i] == '\n')
             nb_lines++;
-    for (int a = 0; buffer[a] != '\n'; a++)
-        length++;
-    length++;
-    total = nb_lines * length;
-    printf("%d %d %d \n", length, nb_lines, total);
-    world = malloc((nb_lines) * sizeof(char*));
-    temp = malloc((total) * sizeof(char));
-    for (int j = 0; pos < total-1; j++) {
-        if (buffer[j] != '\n' || buffer[j] != '\0') {
-            temp[pos] = buffer[j];
-            pos++;
-        }
     }
-    for (int a = 0; a < nb_lines; a++) {
-        if (length * a < length)
-            world[a] = temp + length * a; 
-    }
-    for (int a = 0; world[a] != NULL; a++) {
-        printf("%s \n", world[a]);
-    }
+    world = malloc(sizeof(char*) * (nb_lines + 1));
+    for (int i = 0; i <= size; i++)
+        world = buffer_to_array(buffer, world, i, info);
+    world[nb_lines] = NULL;
     free(buffer);
     return world;
+}
+
+int get_y(int test, int y, int a)
+{
+    if (test == 1)
+        a = y;
+    return a;
+}
+
+int get_x(int test, int x, int b)
+{
+    if (test == 1)
+        b = x;
+    return b;
+}
+
+char replace_a_char(int c, int max, int test)
+{
+    if (test == 1)
+        max = c - 48;
+    return max;
+}
+
+int replace_or_not(int c, int max)
+{
+    int test = 0;
+
+    if (c - 48 > max)
+        test = 1;
+    return test;
 }
 
 char **init_map(char *argv, char **map_str)

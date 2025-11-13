@@ -14,4 +14,12 @@ char *my_revstr(char *str);
 int my_strlen(char const *str);
 char *my_int_to_str(int n, char *str2, int *i);
 char **init_map(char *argv, char **world);
+int get_y(int test, int y, int a);
+int get_x(int test, int x, int b);
+char replace_a_char(int c, int max, int test);
+int replace_or_not(int c, int max);
+char **final_fill(char **map_str, int a, int b);
+char **fill_correct_map(int **map_int, char **map_str);
+int check_replace(int **map_int, int y, int x);
+int **check_around(int **map_int, char **map_str, int y, int x);
 #endif /* MY */
