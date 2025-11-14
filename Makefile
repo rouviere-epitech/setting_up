@@ -12,7 +12,8 @@ SRC	=	lib/my/my_put_nbr.c \
 		lib/my/my_strlen.c \
 		lib/my/my_int_to_str.c \
 		lib/my/init_map.c \
-		lib/my/fill_square.c
+		lib/my/fill_square.c \
+		lib/my/str_to_int.c
 
 OBJ		= 	$(SRC:.c=.o)
 

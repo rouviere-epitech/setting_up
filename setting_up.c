@@ -86,6 +86,19 @@ static void print_result2(char **map_str)
     }
 }
 
+static int print_result3(char **map_str)
+{
+    int length = my_strlen(map_str[0]);
+
+    for (int i = 0; map_str[i] != NULL; i++) {
+        if (write(1, map_str[i], length + 1) != length + 1)
+            return 1;
+        if (my_putchar('\n') != 1)
+            return 1;
+    }
+    return 0;
+}
+
 static void free_all(char **map_str, int **map_int)
 {
     for (int i = 0; map_str[i] != NULL; i++)
@@ -95,11 +108,42 @@ static void free_all(char **map_str, int **map_int)
     free(map_int);
 }
 
+void print(char **map_str, int **map_int)
+{
+    print_result2(map_str);
+    my_putchar('\n');
+    print_result(map_int, map_str);
+    my_putchar('\n');
+}
+
+static int check_error(char *argv)
+{
+    int fd = 0;
+    struct stat sb;
+    char *buffer = NULL;
+    int size = 0;
+    int res = 0;
+
+    if (lstat(argv, &sb) == -1) {
+        my_putstr("File not found\n");
+        return 1;
+    }
+    buffer = malloc(sizeof(char) * (sb.st_size));
+    fd = open(argv, O_RDONLY);
+    size = sb.st_size - 1;
+    read(fd, buffer, size);
+    buffer[size] = '\0';
+    close(fd);
+    return temp(buffer, size);;
+}
+
 int main(int argc, char *argv[])
 {
     char **map_str = NULL;
     int **map_int = NULL;
 
+    if (check_error(argv[1]) == 1)
+        return 84;
     if (argc != 2)
         return 84;
     map_str = init_map(argv[1], map_str);
@@ -110,7 +154,8 @@ int main(int argc, char *argv[])
         return 84;
     map_int = find_all_square(map_int, map_str);
     fill_correct_map(map_int, map_str);
-    print_result2(map_str);
+    if (print_result3(map_str) != 0)
+        return 84;
     free_all(map_str, map_int);
     return 0;
 }

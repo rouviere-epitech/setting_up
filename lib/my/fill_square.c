@@ -14,16 +14,15 @@
 #include <unistd.h>
 
 
-char **final_fill(char **map_str, int a, int b)
+char **final_fill(char **map_str, int a, int b, int max)
 {
-    int cote = a;
-    int temp = a;
+    int test = a;
 
-    for (; cote != 0; cote--) {
-        a = temp;
-        while (a != 0) {
+    for (int cote = max; cote > 0; cote--) {
+        a = test;
+        for (int temp = max; temp > 0; a--) {
             map_str[a][b] = 'X';
-            a--;
+            temp--;
         }
         b--;
     }
@@ -50,7 +49,7 @@ char **fill_correct_map(int **map_int, char **map_str)
             a = get_y(test, y, a);
         }
     }
-    return final_fill(map_str, a, b);
+    return final_fill(map_str, a, b, max);
 }
 
 int check_replace(int **map_int, int y, int x)
