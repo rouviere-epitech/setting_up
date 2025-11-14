@@ -21,7 +21,7 @@ char **final_fill(char **map_str, int a, int b, int max)
     for (int cote = max; cote > 0; cote--) {
         a = test;
         for (int temp = max; temp > 0; a--) {
-            map_str[a][b] = 'X';
+            map_str[a][b] = 'x';
             temp--;
         }
         b--;
@@ -75,14 +75,14 @@ int **check_around(int **map_int, char **map_str, int y, int x)
         height++;
     if (y > height || x > length)
         return map_int;
-    if (map_int[y][x - 1] - 48 <= min && map_int[y][x - 1] != '0')
-        min = map_int[y][x - 1] - 48;
-    if (map_int[y - 1][x - 1] - 48 <= min && map_int[y - 1][x - 1] != '0')
-        min = map_int[y - 1][x - 1] - 48;
-    if (map_int[y - 1][x] - 48 <= min && map_int[y - 1][x] != '0')
-        min = map_int[y - 1][x] - 48;
+    if (map_int[y][x - 1] <= min && map_int[y][x - 1] != '0')
+        min = map_int[y][x - 1];
+    if (map_int[y - 1][x - 1] <= min && map_int[y - 1][x - 1] != '0')
+        min = map_int[y - 1][x - 1];
+    if (map_int[y - 1][x] <= min && map_int[y - 1][x] != '0')
+        min = map_int[y - 1][x];
     if (check_replace(map_int, y, x) == 1)
         return map_int;
-    map_int[y][x] = (min + 1) + '0';
+    map_int[y][x] = (min + 1);
     return map_int;
 }

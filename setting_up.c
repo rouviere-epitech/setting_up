@@ -67,7 +67,7 @@ static void print_result(int **map_int, char **map_str)
         height++;
     for (int y = 0; y < height; y++) {
         for (int x = 0; x < length; x++)
-            my_putchar(map_int[y][x]);
+            my_put_nbr(map_int[y][x] - 48, 0);
         my_putchar('\n');
     }
 }
