@@ -90,7 +90,7 @@ char **init_map(char *argv, char **map_str)
     int fd = 0;
     struct stat sb;
 
-    if (lstat(argv, &sb) == -1) {
+    if (stat(argv, &sb) == -1) {
         my_putstr("File not found\n");
         return NULL;
     }

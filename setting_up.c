@@ -140,7 +140,7 @@ static int check_error(char *argv)
     int size = 0;
     int res = 0;
 
-    if (lstat(argv, &sb) == -1)
+    if (stat(argv, &sb) == -1)
         return 1;
     if (S_ISREG(sb.st_mode)) {
         buffer = malloc(sizeof(char) * (sb.st_size));
