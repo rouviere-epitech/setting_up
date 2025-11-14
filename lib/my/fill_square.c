@@ -13,6 +13,13 @@
 #include "my.h"
 #include <unistd.h>
 
+char del_first_line(int del, char *buffer)
+{
+    for (int i = 0; buffer[i] != '\n'; i++)
+        del++;
+    del++;
+    return del;
+}
 
 char **final_fill(char **map_str, int a, int b, int max)
 {

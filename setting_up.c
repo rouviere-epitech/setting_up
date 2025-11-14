@@ -86,19 +86,6 @@ static void print_result2(char **map_str)
     }
 }
 
-static int print_result3(char **map_str)
-{
-    int length = my_strlen(map_str[0]);
-
-    for (int i = 0; map_str[i] != NULL; i++) {
-        if (write(1, map_str[i], length + 1) != length + 1)
-            return 1;
-        if (my_putchar('\n') != 1)
-            return 1;
-    }
-    return 0;
-}
-
 static void free_all(char **map_str, int **map_int)
 {
     for (int i = 0; map_str[i] != NULL; i++)
@@ -108,12 +95,41 @@ static void free_all(char **map_str, int **map_int)
     free(map_int);
 }
 
-void print(char **map_str, int **map_int)
+static int print_result3(char **map_str, int **map_int)
 {
-    print_result2(map_str);
+    int length = my_strlen(map_str[0]);
+
+    for (int i = 0; map_str[i] != NULL; i++) {
+        if (write(1, map_str[i], length + 1) != length + 1) {
+            free_all(map_str, map_int);
+            return 1;
+        }
+        if (my_putchar('\n') != 1) {
+            free_all(map_str, map_int);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static int except(char *buffer, int size, int fd)
+{
+    int del = del_first_line(del, buffer);
+
+    for (int i = del; i <= size - 1; i++) {
+        if (buffer[i] != '\n' && buffer[i] != '.')
+            return 0;
+    }
+    for (int i = del; i <= size - 1; i++) {
+        if (buffer[i] == '.')
+            my_putchar('x');
+        else
+            my_putchar(buffer[i]);
+    }
     my_putchar('\n');
-    print_result(map_int, map_str);
-    my_putchar('\n');
+    buffer[size] = '\0';
+    close(fd);
+    return 1;
 }
 
 static int check_error(char *argv)
@@ -125,7 +141,6 @@ static int check_error(char *argv)
     int res = 0;
 
     if (lstat(argv, &sb) == -1) {
-        my_putstr("File not found\n");
         return 1;
     }
     if (S_ISREG(sb.st_mode)) {
@@ -133,8 +148,8 @@ static int check_error(char *argv)
         fd = open(argv, O_RDONLY);
         size = sb.st_size - 1;
         read(fd, buffer, size);
-        buffer[size] = '\0';
-        close(fd);
+        if (except(buffer, size, fd) == 1)
+            return 2;
         return temp(buffer, size);
     }
     return 1;
@@ -145,6 +160,8 @@ int main(int argc, char *argv[])
     char **map_str = NULL;
     int **map_int = NULL;
 
+    if (check_error(argv[1]) == 2)
+        return 0;
     if (check_error(argv[1]) == 1)
         return 84;
     if (argc != 2)
@@ -157,8 +174,7 @@ int main(int argc, char *argv[])
         return 84;
     map_int = find_all_square(map_int, map_str);
     fill_correct_map(map_int, map_str);
-    if (print_result3(map_str) != 0)
+    if (print_result3(map_str, map_int) != 0)
         return 84;
-    free_all(map_str, map_int);
     return 0;
 }

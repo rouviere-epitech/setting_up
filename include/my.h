@@ -22,8 +22,8 @@ char **final_fill(char **map_str, int a, int b, int max);
 char **fill_correct_map(int **map_int, char **map_str);
 int check_replace(int **map_int, int y, int x);
 int **check_around(int **map_int, char **map_str, int y, int x);
-static int get_weight(char *str, int weight);
 int count_height(int weight, int size, char *buffer);
 int temp(char *buffer, int size);
 int str_to_int(char *buffer, int weight);
+char del_first_line(int del, char *buffer);
 #endif /* MY */

@@ -62,14 +62,6 @@ static char **buffer_to_array(char *buffer, char **world, int i, int *info)
     return world;
 }
 
-static char del_first_line(int del, char *buffer)
-{
-    for (int i = 0; buffer[i] != '\n'; i++)
-        del++;
-    del++;
-    return del;
-}
-
 static char **get_buffer(int fd, int size, char **world)
 {
     char *buffer = malloc(sizeof(char) * (size));
