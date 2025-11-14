@@ -100,7 +100,7 @@ static int print_result3(char **map_str, int **map_int)
     int length = my_strlen(map_str[0]);
 
     for (int i = 0; map_str[i] != NULL; i++) {
-        if (write(1, map_str[i], length + 1) != length + 1) {
+        if (write(1, map_str[i], length) != length) {
             free_all(map_str, map_int);
             return 1;
         }
