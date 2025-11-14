@@ -128,13 +128,16 @@ static int check_error(char *argv)
         my_putstr("File not found\n");
         return 1;
     }
-    buffer = malloc(sizeof(char) * (sb.st_size));
-    fd = open(argv, O_RDONLY);
-    size = sb.st_size - 1;
-    read(fd, buffer, size);
-    buffer[size] = '\0';
-    close(fd);
-    return temp(buffer, size);;
+    if (S_ISREG(sb.st_mode)) {
+        buffer = malloc(sizeof(char) * (sb.st_size));
+        fd = open(argv, O_RDONLY);
+        size = sb.st_size - 1;
+        read(fd, buffer, size);
+        buffer[size] = '\0';
+        close(fd);
+        return temp(buffer, size);
+    }
+    return 1;
 }
 
 int main(int argc, char *argv[])
